@@ -46,6 +46,7 @@ a,button{-webkit-tap-highlight-color:transparent}.hidden{display:none!important}
 .foresta-progress-card .feature-icon{background:linear-gradient(145deg,#43a6ee,#1766ac)}
 .foresta-progress-card b{color:#1766ac}.foresta-progress-card em{background:#1766ac}
 .bottom-nav{grid-template-columns:repeat(6,1fr);padding-left:7px;padding-right:7px}
+.kkt-card{background:linear-gradient(145deg,#e8fbf8,#fff);border-color:#9bdcd0}.kkt-card .feature-icon{background:#fff;border:2px solid #d4eee9;overflow:hidden}.kkt-card .feature-icon img{width:84%;height:84%;object-fit:contain}.kkt-card b{color:#126e62}.kkt-card em{background:#168578}
 </style>
 </head>
 <body>
@@ -60,6 +61,7 @@ a,button{-webkit-tap-highlight-color:transparent}.hidden{display:none!important}
 </section>
 <a class="hero-qr requires-common" href="./my_qr.html"><div class="qr-art"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12V3h9M20 3h9v9M29 20v9h-9M12 29H3v-9"/><rect x="7" y="7" width="7" height="7"/><rect x="19" y="7" width="6" height="6"/><rect x="7" y="19" width="6" height="6"/><path d="M18 18h4v4h4v5M18 27h3M27 16h2M15 17v4h3"/></svg></div><div class="hero-copy"><b>自分のQR <span class="spark">✨</span></b><div id="homeAttendance" class="home-attendance hidden" aria-live="polite"><div class="home-attendance-item">本日の入塾<b id="homeEntryAt">―</b></div><div class="home-attendance-item">本日の退塾<b id="homeExitAt">―</b></div><div class="home-attendance-item">ポイント<b id="homePoints">―</b></div></div><span id="qrPrompt">タップしてQRを表示</span></div><div class="hero-arrow">›</div></a>
 <nav class="main-grid" aria-label="主な機能">
+<a class="feature-card kkt-card requires-common" href="https://step-kanji.mintcocoajasmine.chatgpt.site/"><div class="feature-icon"><img src="https://step-kanji.mintcocoajasmine.chatgpt.site/kkt-logo.svg" alt="" loading="lazy"></div><b>STEP KKT（かかって）</b><span>漢字・計算・英単語<br>基礎学力トレーニング</span><em>›</em></a>
 <a class="feature-card progress-card requires-common" href="https://stepkobetsu-hub.github.io/foresta-step-progress/"><div class="feature-icon">🎯</div><b>ステップ＆ゴール</b><span>夏休みの目標と<br>進捗をチェック！</span><em>›</em></a>
 <a class="feature-card foresta-progress-card requires-common" href="https://stepkobetsu-hub.github.io/foresta-step-progress/foresta.html"><div class="feature-icon">📈</div><b>フォレスタ進捗</b><span>学校より先の進度と<br>CT・宿題を確認！</span><em>›</em></a>
 <a class="feature-card grade-card requires-common" href="https://stepkobetsu-hub.github.io/seiseki-kanri/juku_app.html"><div class="feature-icon">📝</div><b>成績管理</b><span>テスト結果や<br>成績を確認！</span><em>›</em></a>
@@ -98,6 +100,6 @@ commonLoginForm.addEventListener('submit',async e=>{e.preventDefault();const id=
 async function logout(){const s=readCommonSession();clearSavedMyQr();clearCommonSession();renderCommonLogin(false);if(s)commonApi({action:'logout',token:s.token}).catch(()=>{})}topLogout.addEventListener('click',logout);
 document.querySelectorAll('.requires-common').forEach(link=>link.addEventListener('click',e=>{if(readCommonSession())return;e.preventDefault();commonLoginTitle.scrollIntoView({behavior:'smooth',block:'center'});commonStudentId.focus();commonLoginMessage.textContent='先に塾生共通ログインをしてください。'}));validateCommonSession();setInterval(refreshHomeAttendance,10000);
 function setupGroup(p,t){const panel=document.getElementById(p),toggle=document.getElementById(t);toggle.addEventListener('click',()=>{const open=panel.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))})}setupGroup('examPanel','examToggle');setupGroup('admissionPanel','admissionToggle');
-let deferredPrompt=null;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block'});installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=25').catch(()=>{}));
+let deferredPrompt=null;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block'});installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26').catch(()=>{}));
 </script>
 </body></html>
